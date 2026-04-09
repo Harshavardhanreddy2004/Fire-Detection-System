@@ -1,0 +1,379 @@
+/* Custom styles for the Fire Detection System - NEON CYBERPUNK STYLE */
+@import url('https://fonts.googleapis.com/css2?family=Electrolize:wght@400;700&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+* {
+    font-family: 'Electrolize', 'JetBrains Mono', monospace;
+}
+
+body {
+    background: #0a0e27;
+    color: #ffffff;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* NEON ANIMATED GRADIENT BACKGROUND */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1a2e 100%);
+    z-index: -2;
+}
+
+/* NEON GLOW ANIMATION */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+    animation: neonglow 8s ease infinite;
+    z-index: -1;
+}
+
+@keyframes neonglow {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+}
+
+/* NEON NOTIFICATION BADGE */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+    color: #000;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.8), 0 0 30px rgba(0, 255, 255, 0.6);
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.5);
+    border: 1px solid #00ffff;
+}
+
+/* NEON STATS CARD - CYAN & MAGENTA */
+.stats-card {
+    background: rgba(0, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.stats-card:hover {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: rgba(0, 255, 255, 0.8);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.6), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+/* NEON STATUS BADGE - ELECTRIC GLOW */
+#statusBadge {
+    animation: neonPulse 2s infinite;
+    background: linear-gradient(135deg, #00ff00 0%, #00ffff 100%) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    border: 2px solid #00ff00 !important;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.8);
+}
+
+@keyframes neonPulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.8), 0 0 20px rgba(0, 255, 255, 0.4);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(0, 255, 0, 1), 0 0 50px rgba(0, 255, 255, 0.6);
+        opacity: 0.9;
+    }
+}
+
+/* FIRE DETECTED - NEON RED/PINK GLOW */
+.fire-detected {
+    animation: neonFireGlow 1.5s infinite alternate;
+}
+
+@keyframes neonFireGlow {
+    from {
+        box-shadow: 0 0 20px rgba(255, 0, 100, 0.8), 0 0 40px rgba(255, 0, 255, 0.5);
+        border-color: rgba(255, 0, 100, 0.6);
+    }
+    to {
+        box-shadow: 0 0 40px rgba(255, 0, 100, 1), 0 0 80px rgba(255, 0, 255, 0.8), inset 0 0 20px rgba(255, 0, 100, 0.3);
+        border-color: rgba(255, 0, 255, 0.9);
+    }
+}
+
+/* NEON SCROLLBAR - CYAN & MAGENTA */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 255, 255, 0.8), rgba(255, 0, 255, 0.8));
+    border-radius: 10px;
+    border: 2px solid rgba(0, 255, 255, 0.4);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0, 255, 255, 1), rgba(255, 0, 255, 1));
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.9);
+}
+
+/* NEON BUTTON EFFECTS */
+button {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    background: rgba(0, 255, 255, 0.1) !important;
+    color: #00ffff !important;
+    font-weight: 600;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: rgba(0, 255, 255, 0.3) !important;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.4) !important;
+    border-color: rgba(0, 255, 255, 0.9) !important;
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* NEON MODAL ANIMATION */
+#sirenModal.show {
+    display: flex !important;
+    animation: neonModalSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes neonModalSlide {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotateX(-10deg);
+        box-shadow: none;
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateX(0deg);
+        box-shadow: 0 0 50px rgba(0, 255, 255, 0.8), 0 0 100px rgba(255, 0, 255, 0.6);
+    }
+}
+
+#sirenModal {
+    background: rgba(0, 0, 0, 0.9) !important;
+    border: 2px solid rgba(0, 255, 255, 0.5) !important;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.8), 0 0 100px rgba(255, 0, 255, 0.6);
+}
+
+/* NEON GLASS CARD */
+.glass-card {
+    background: rgba(0, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.glass-card:hover {
+    background: rgba(0, 255, 255, 0.15);
+    border-color: rgba(0, 255, 255, 0.8);
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.6), inset 0 0 20px rgba(0, 255, 255, 0.1);
+    transform: translateY(-4px);
+}
+
+/* NEON INCIDENT ROW */
+.incident-row {
+    background: rgba(0, 255, 255, 0.05);
+    border-left: 4px solid rgba(0, 255, 255, 0.3);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.incident-row:hover {
+    background: rgba(0, 255, 255, 0.15);
+    transform: translateX(8px);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+    border-left-color: rgba(0, 255, 255, 0.8);
+}
+
+.incident-row.fire-critical {
+    border-left-color: rgba(255, 0, 100, 0.8);
+    background: rgba(255, 0, 100, 0.05);
+}
+
+.incident-row.fire-critical:hover {
+    background: rgba(255, 0, 100, 0.15);
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.6);
+}
+
+/* NEON GRADIENT TEXT */
+.gradient-text {
+    background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Live feed border when fire detected */
+.fire-border {
+    border: 3px solid #ef4444;
+    border-radius: 0.5rem;
+}
+
+/* Pulsing red glow for emergency */
+.emergency-glow {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+    animation: emergencyPulse 1s infinite;
+}
+
+@keyframes emergencyPulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(239, 68, 68, 0.9);
+    }
+}
+
+/* Status indicators */
+.status-safe {
+    background-color: #10b981;
+}
+
+.status-warning {
+    background-color: #f59e0b;
+}
+
+.status-danger {
+    background-color: #ef4444;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .w-96 {
+        width: 20rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .flex {
+        flex-direction: column;
+    }
+    
+    .w-96 {
+        width: 100%;
+    }
+    
+    .h-screen {
+        height: auto;
+    }
+}
+
+/* Loading animation */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Custom fire icon animation */
+.fire-icon {
+    animation: fireFlicker 0.5s infinite alternate;
+}
+
+@keyframes fireFlicker {
+    0% {
+        transform: scale(1) rotate(-1deg);
+    }
+    100% {
+        transform: scale(1.1) rotate(1deg);
+    }
+}
+
+/* Notification badge */
+.notification-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Alert sound wave animation */
+.sound-wave {
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    background: #ef4444;
+    margin: 0 1px;
+    animation: soundWave 0.6s infinite ease-in-out;
+}
+
+.sound-wave:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.sound-wave:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+@keyframes soundWave {
+    0%, 100% {
+        height: 20px;
+    }
+    50% {
+        height: 5px;
+    }
+}

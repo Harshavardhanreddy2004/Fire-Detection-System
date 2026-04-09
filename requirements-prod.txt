@@ -1,0 +1,35 @@
+# Fire Detection System - Production Requirements
+
+# Core Django
+Django==4.2.5
+djangorestframework==3.14.0
+
+# Database
+psycopg2-binary==2.9.9  # PostgreSQL (for production)
+PyMySQL==1.1.0
+
+# Computer Vision & AI
+opencv-python==4.8.1.78
+ultralytics==8.0.196
+torch==2.0.1
+torchvision==0.15.2
+numpy==1.24.3
+Pillow==10.0.1
+
+# Production Server
+Gunicorn==21.2.0
+whitenoise==6.6.0
+
+# Utilities
+python-decouple==3.8
+requests==2.31.0
+plotly==5.18.0
+
+# Real-time & Background Tasks
+celery==5.3.4
+redis==5.0.1
+channels==4.0.0
+django-cors-headers==4.2.0
+
+# Production Utilities
+python-dotenv==1.0.0
